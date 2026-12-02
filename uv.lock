@@ -706,7 +706,7 @@ wheels = [
 
 [[package]]
 name = "django-cerber"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "django", version = "5.2.19", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or extra == 'group-13-django-cerber-django52' or (extra == 'group-13-django-cerber-django60' and extra == 'group-13-django-cerber-django61')" },

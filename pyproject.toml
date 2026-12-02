@@ -4,7 +4,7 @@ requires = [ "setuptools>=77.0.3" ]
 
 [project]
 name = "django-cerber"
-version = "0.1.0"
+version = "0.1.1"
 description = "Login anomaly detection for Django: country changes, Tor and session revocation."
 readme = "README.md"
 license = "MIT"
