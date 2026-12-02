@@ -1,0 +1,24 @@
+# Changes here will be overwritten by Copier
+_commit: a686222
+_src_path: gh:browniebroke/pypackage-template
+add_me_as_contributor: false
+copyright_year: '2025'
+django_app_shorthand: cerber
+documentation: true
+email: tdrobiszewski@gmail.com
+full_name: Tomasz Drobiszewski
+github_username: iddqd1
+has_cli: false
+initial_commit: true
+is_django_package: true
+open_source_license: MIT
+open_with_editor: false
+package_name: django_cerber
+project_name: Django Cerber
+project_short_description: 'Login anomaly detection for Django: country changes, Tor
+    and session revocation.'
+project_slug: django-cerber
+run_uv_sync: true
+setup_github: false
+setup_pre_commit: true
+

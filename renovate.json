@@ -1,0 +1,16 @@
+{
+  "extends": [
+    "config:best-practices",
+    ":pinOnlyDevDependencies",
+    ":automergeAll",
+    ":enablePreCommit"
+  ],
+  "ignoreDeps": ["django"],
+  "packageRules": [
+    {
+      "matchPackageNames": ["python"],
+      "rangeStrategy": "widen",
+      "separateMultipleMinor": true
+    }
+  ]
+}

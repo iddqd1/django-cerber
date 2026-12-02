@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls l10n %}
+
+{% block bodyclass %}{{ block.super }} app-{{ opts.app_label }} model-{{ opts.model_name }} delete-confirmation{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+  &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+  &rsaquo; {% translate 'Log out all users' %}
+</div>
+{% endblock %}
+
+{% block content %}
+<p>{% blocktranslate %}This ends the session of <strong>every user</strong> who logged in while Cerber was recording logins. Your own session is kept. Everyone else will have to log in again.{% endblocktranslate %}</p>
+<form method="post">{% csrf_token %}
+  <div>
+    {% for obj in queryset %}
+      <input type="hidden" name="{{ action_checkbox_name }}" value="{{ obj.pk|unlocalize }}">
+    {% endfor %}
+    <input type="hidden" name="action" value="{{ action_name }}">
+    <input type="hidden" name="select_across" value="{{ select_across }}">
+    <input type="hidden" name="post" value="yes">
+    <input type="submit" value="{% translate 'Yes, log out all users' %}">
+    <a href="#" class="button cancel-link">{% translate "No, take me back" %}</a>
+  </div>
+</form>
+{% endblock %}
