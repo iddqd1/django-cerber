@@ -172,9 +172,6 @@ jobs:
         uses: pypa/gh-action-pypi-publish@v1.14.2
         if: steps.release.outputs.released == 'true'
 
-      - name: Publish package distributions to GitHub Releases
-        uses: python-semantic-release/publish-action@v10.6.2
-        if: steps.release.outputs.released == 'true'
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          tag: ${{ steps.release.outputs.tag }}
+      # No "upload dist/* to the GitHub Release" step: the repo uses immutable
+      # releases, so assets can't be added after semantic-release publishes it.
+      # PyPI (with the attestation above) is the distribution channel.
