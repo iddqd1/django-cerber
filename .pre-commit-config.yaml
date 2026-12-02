@@ -51,6 +51,12 @@ repos:
       - id: codespell
   - repo: local
     hooks:
+      - id: readme-settings
+        name: update settings table in README
+        entry: python scripts/readme_settings.py
+        language: python
+        files: ^(src/django_cerber/conf\.py|README\.md|scripts/readme_settings\.py)$
+        pass_filenames: false
       - id: local-mypy
         name: mypy check
         entry: uv run mypy src
